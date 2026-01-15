@@ -1,0 +1,47 @@
+{
+  "levels": [
+    {
+      "id": "training_field",
+      "name": "训练关：格网平原",
+      "grid": { "cols": 16, "rows": 9, "cell_size": 80 },
+      "path": [
+        [0, 4], [1, 4], [2, 4], [3, 4], [3, 3], [3, 2], [4, 2], [5, 2], [6, 2],
+        [7, 2], [8, 2], [9, 2], [10, 2], [11, 2], [12, 2], [13, 2], [14, 2], [15, 2]
+      ],
+      "tower_spots": [
+        [2, 3], [2, 5], [5, 4], [6, 5], [8, 3], [9, 5], [12, 4], [13, 5]
+      ],
+      "start_gold": 220,
+      "start_lives": 15,
+      "wave_config": "res://resources/data/waves.json",
+      "background_base": "#0d1423",
+      "background_grid": "#1b2539",
+      "path_color": "#ff8a8a80",
+      "path_border_color": "#ffc2c2c0",
+      "tower_color": "#68f0c080",
+      "tower_border_color": "#3bc7a0c0"
+    },
+    {
+      "id": "canyon_turns",
+      "name": "第二关：峡谷急弯",
+      "grid": { "cols": 16, "rows": 9, "cell_size": 80 },
+      "path": [
+        [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [4, 5], [4, 4], [5, 4], [6, 4], [7, 4],
+        [8, 4], [8, 3], [8, 2], [9, 2], [10, 2], [10, 3], [10, 4], [11, 4], [12, 4],
+        [13, 4], [14, 4], [14, 5], [14, 6], [15, 6]
+      ],
+      "tower_spots": [
+        [2, 4], [2, 7], [5, 5], [6, 7], [9, 5], [11, 6], [12, 2], [13, 6]
+      ],
+      "start_gold": 250,
+      "start_lives": 18,
+      "wave_config": "res://resources/data/waves.json",
+      "background_base": "#0c1726",
+      "background_grid": "#1a2636",
+      "path_color": "#ff8a8a80",
+      "path_border_color": "#ffc2c2c0",
+      "tower_color": "#5fe2b080",
+      "tower_border_color": "#3abf97c0"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "第一波",
+    "count": 6,
+    "interval": 1.0,
+    "speed_multiplier": 1.0,
+    "health_multiplier": 1.0,
+    "reward_multiplier": 1.0
+  },
+  {
+    "name": "第二波",
+    "count": 10,
+    "interval": 0.9,
+    "speed_multiplier": 1.05,
+    "health_multiplier": 1.2,
+    "reward_multiplier": 1.1
+  },
+  {
+    "name": "第三波",
+    "count": 14,
+    "interval": 0.85,
+    "speed_multiplier": 1.15,
+    "health_multiplier": 1.4,
+    "reward_multiplier": 1.2
+  },
+  {
+    "name": "无尽循环",
+    "count": 18,
+    "interval": 0.75,
+    "speed_multiplier": 1.25,
+    "health_multiplier": 1.6,
+    "reward_multiplier": 1.3
+  }
+]
