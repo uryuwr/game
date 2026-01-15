@@ -1,0 +1,128 @@
+{
+  "enemies": {
+    "basic_enemy": {
+      "name": "基础敌人",
+      "sprite_path": "res://assets/sprites/enemies/basic_enemy.png",
+      "sprite_size": [64, 64],
+      "pixel_size": 1.0,
+      "offset_y": 32,
+      "walk_type": "bipedal",
+      "animation": {
+        "idle": {"frames": [0], "fps": 1},
+        "walk": {"frames": [0, 1, 2, 3], "fps": 8},
+        "attack": {"frames": [4, 5], "fps": 6}
+      },
+      "health_bar_offset_y": 40,
+      "stats": {
+        "max_health": 120,
+        "speed": 120,
+        "gold_reward": 12
+      }
+    },
+    "fast_enemy": {
+      "name": "快速敌人",
+      "sprite_path": "res://assets/sprites/enemies/fast_enemy.png",
+      "sprite_size": [64, 64],
+      "pixel_size": 0.8,
+      "offset_y": 28,
+      "walk_type": "quadruped",
+      "animation": {
+        "idle": {"frames": [0], "fps": 1},
+        "walk": {"frames": [0, 1, 2, 3, 4, 5], "fps": 12},
+        "attack": {"frames": [6, 7], "fps": 8}
+      },
+      "health_bar_offset_y": 36,
+      "stats": {
+        "max_health": 80,
+        "speed": 180,
+        "gold_reward": 8
+      }
+    },
+    "heavy_enemy": {
+      "name": "重型敌人",
+      "sprite_path": "res://assets/sprites/enemies/heavy_enemy.png",
+      "sprite_size": [96, 96],
+      "pixel_size": 1.2,
+      "offset_y": 48,
+      "walk_type": "bipedal",
+      "animation": {
+        "idle": {"frames": [0], "fps": 1},
+        "walk": {"frames": [0, 1, 2, 3], "fps": 5},
+        "attack": {"frames": [4, 5, 6], "fps": 4}
+      },
+      "health_bar_offset_y": 56,
+      "stats": {
+        "max_health": 300,
+        "speed": 60,
+        "gold_reward": 25
+      }
+    }
+  },
+  "towers": {
+    "basic_tower": {
+      "name": "基础炮塔",
+      "sprite_path": "res://assets/sprites/towers/basic_tower.png",
+      "sprite_size": [64, 80],
+      "pixel_size": 1.0,
+      "offset_y": 40,
+      "animation": {
+        "idle": {"frames": [0], "fps": 1},
+        "attack": {"frames": [1, 2, 3], "fps": 10}
+      },
+      "stats": {
+        "damage": 25,
+        "range": 180,
+        "fire_rate": 1.0,
+        "cost": 50
+      }
+    },
+    "sniper_tower": {
+      "name": "狙击炮塔",
+      "sprite_path": "res://assets/sprites/towers/sniper_tower.png",
+      "sprite_size": [64, 96],
+      "pixel_size": 1.0,
+      "offset_y": 48,
+      "animation": {
+        "idle": {"frames": [0], "fps": 1},
+        "attack": {"frames": [1, 2], "fps": 6}
+      },
+      "stats": {
+        "damage": 80,
+        "range": 350,
+        "fire_rate": 0.4,
+        "cost": 100
+      }
+    }
+  },
+  "terrain": {
+    "default_tile": {
+      "texture_path": "res://assets/sprites/terrain/tile_default.png",
+      "texture_size": [80, 80]
+    },
+    "path_tile": {
+      "texture_path": "res://assets/sprites/terrain/tile_path.png",
+      "texture_size": [80, 80]
+    },
+    "tower_tile": {
+      "texture_path": "res://assets/sprites/terrain/tile_tower.png",
+      "texture_size": [80, 80]
+    }
+  },
+  "walk_types": {
+    "bipedal": {
+      "description": "双足行走",
+      "bob_amplitude": 3.0,
+      "bob_frequency": 8.0
+    },
+    "quadruped": {
+      "description": "四足行走",
+      "bob_amplitude": 1.5,
+      "bob_frequency": 12.0
+    },
+    "hover": {
+      "description": "悬浮移动",
+      "bob_amplitude": 5.0,
+      "bob_frequency": 2.0
+    }
+  }
+}

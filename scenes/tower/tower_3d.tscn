@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://tower3dscene"]
+
+[ext_resource type="Script" path="res://scripts/three_d/tower_3d.gd" id="1_js2ss"]
+
+[node name="Tower3D" type="Node3D"]
+script = ExtResource("1_js2ss")
+tower_id = "basic_tower"
+
+[node name="HeadPivot" type="Node3D" parent="."]
+position = Vector3(0, 40, 0)
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 1.0
+one_shot = false
+autostart = false

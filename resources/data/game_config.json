@@ -1,0 +1,15 @@
+{
+  "tower_refund": {
+    "before_wave_start": 1.0,
+    "after_wave_start": 0.6
+  },
+  "ui": {
+    "palette_collapsed_width": 50,
+    "palette_expanded_width": 260,
+    "palette_animation_duration": 0.25
+  },
+  "gameplay": {
+    "max_enemies_per_cell": 4,
+    "enemy_spawn_offset_range": 10.0
+  }
+}

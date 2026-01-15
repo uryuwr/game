@@ -1,0 +1,282 @@
+[gd_scene load_steps=12 format=3 uid="uid://main3dscene"]
+
+[ext_resource type="Script" path="res://scripts/three_d/game_manager_3d.gd" id="1_u7s7s"]
+[ext_resource type="Script" path="res://scripts/three_d/level_manager_3d.gd" id="2_3j1wk"]
+[ext_resource type="Script" path="res://scripts/three_d/tower_placement_3d.gd" id="3_tqm4u"]
+[ext_resource type="Script" path="res://scripts/three_d/tower_palette_3d.gd" id="4_jna0t"]
+[ext_resource type="PackedScene" path="res://scenes/tower/tower_3d.tscn" id="5_vdwss"]
+[ext_resource type="Script" path="res://scripts/three_d/camera_controller_3d.gd" id="6_cam3d"]
+[ext_resource type="Script" path="res://scripts/three_d/environment_effects_3d.gd" id="7_envfx"]
+
+[sub_resource type="Environment" id="Environment_sky"]
+background_mode = 1
+background_color = Color(0.06, 0.08, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.45, 0.55, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+tonemap_exposure = 0.95
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 1.0
+ssil_enabled = false
+sdfgi_enabled = false
+glow_enabled = true
+glow_intensity = 0.3
+glow_strength = 0.8
+glow_bloom = 0.1
+glow_blend_mode = 1
+fog_enabled = false
+volumetric_fog_enabled = false
+adjustment_enabled = true
+adjustment_brightness = 1.0
+adjustment_contrast = 1.05
+adjustment_saturation = 1.05
+
+[sub_resource type="StyleBoxFlat" id="Style_HUD"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.1, 0.18, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.42, 0.72, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_Card"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.08, 0.14, 0.24, 0.92)
+border_color = Color(0.35, 0.67, 0.94, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="Style_Button"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.2, 0.34, 0.95)
+border_color = Color(0.36, 0.61, 0.89, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_Hint"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.07, 0.13, 0.19, 0.9)
+border_color = Color(0.32, 0.58, 0.87, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Main3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sky")
+
+[node name="EnvironmentEffects" type="Node3D" parent="."]
+script = ExtResource("7_envfx")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.918221, -0.23399, 0.31963, 0.0, 0.801913, 0.59744, -0.396062, -0.549557, 0.735979, 0.0, 600.0, 0.0)
+light_color = Color(1, 0.94, 0.86, 1)
+energy = 2.6
+shadow_enabled = true
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("6_cam3d")
+
+[node name="GameCamera" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 800, 800)
+current = true
+fov = 45.0
+near = 1.0
+far = 4000.0
+
+[node name="GridRoot" type="Node3D" parent="."]
+
+[node name="Path3D" type="Path3D" parent="."]
+
+[node name="Towers" type="Node3D" parent="."]
+
+[node name="GameManager3D" type="Node" parent="."]
+script = ExtResource("1_u7s7s")
+path_node_path = NodePath("../Path3D")
+
+[node name="LevelManager3D" type="Node" parent="."]
+script = ExtResource("2_3j1wk")
+level_index = 0
+
+[node name="TowerPlacement3D" type="Node3D" parent="."]
+script = ExtResource("3_tqm4u")
+camera_path = NodePath("../CameraRig/GameCamera")
+level_manager_path = NodePath("../LevelManager3D")
+game_manager_path = NodePath("../GameManager3D")
+towers_parent_path = NodePath("../Towers")
+palette_path = NodePath("../CanvasLayer/UI/TowerPalette")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUDTop" type="HBoxContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 72.0
+
+[node name="GoldPanel" type="PanelContainer" parent="CanvasLayer/UI/HUDTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Style_HUD")
+
+[node name="GoldValue" type="Label" parent="CanvasLayer/UI/HUDTop/GoldPanel"]
+layout_mode = 2
+text = "金币 200"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LivesPanel" type="PanelContainer" parent="CanvasLayer/UI/HUDTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Style_HUD")
+
+[node name="LivesValue" type="Label" parent="CanvasLayer/UI/HUDTop/LivesPanel"]
+layout_mode = 2
+text = "生命 20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WavePanel" type="PanelContainer" parent="CanvasLayer/UI/HUDTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Style_HUD")
+
+[node name="WaveValue" type="Label" parent="CanvasLayer/UI/HUDTop/WavePanel"]
+layout_mode = 2
+text = "波次 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartWaveButton" type="Button" parent="CanvasLayer/UI/HUDTop"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 0)
+text = "开始下一波"
+theme_override_styles/normal = SubResource("Style_Button")
+theme_override_styles/hover = SubResource("Style_Button")
+theme_override_styles/pressed = SubResource("Style_Button")
+
+[node name="HintCard" type="Panel" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 580.0
+offset_right = 400.0
+offset_bottom = 700.0
+theme_override_styles/panel = SubResource("Style_Hint")
+
+[node name="HintText" type="Label" parent="CanvasLayer/UI/HintCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+text = "选择右侧炮塔，移动到允许的格子上后点击放置"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TowerPalette" type="Panel" parent="CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 520.0
+offset_right = 1280.0
+offset_bottom = 720.0
+theme_override_styles/panel = SubResource("Style_Card")
+script = ExtResource("4_jna0t")
+tower_scenes = [ExtResource("5_vdwss")]
+
+[node name="ToggleButton" type="Button" parent="CanvasLayer/UI/TowerPalette"]
+layout_mode = 0
+offset_left = -35.0
+offset_top = 70.0
+offset_right = -5.0
+offset_bottom = 130.0
+text = "◀"
+
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/UI/TowerPalette"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/UI/TowerPalette/Margin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="CanvasLayer/UI/TowerPalette/Margin/VBox"]
+layout_mode = 2
+text = "炮塔工坊"
+horizontal_alignment = 1
+
+[node name="Accent" type="ColorRect" parent="CanvasLayer/UI/TowerPalette/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+color = Color(0.33, 0.74, 0.86, 1)
+
+[node name="TowerList" type="HBoxContainer" parent="CanvasLayer/UI/TowerPalette/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DetailLabel" type="RichTextLabel" parent="CanvasLayer/UI/TowerPalette/Margin/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+bbcode_enabled = true
+text = "点击炮塔预览\n右键出售已放置炮塔"
